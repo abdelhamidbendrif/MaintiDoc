@@ -1,0 +1,13 @@
+{
+  "base": "Qwen/Qwen2.5-1.5B-Instruct",
+  "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "adapter_sha256": "13f1aae361fe7d97027f496a9798ba0366c6db41cea9f97d349da463b9a51393",
+  "llama_cpp": "703f9e32c4eb3166f8d63007c26e31a1466c21af",
+  "llama_ref": "b6510",
+  "merge_dtype": "float16",
+  "quantization": "Q4_K_M",
+  "gguf": "maintidoc-finetuned-Q4_K_M.gguf",
+  "gguf_sha256": "4cd47441dbd07be7b76197655692444a77f87c274f733d8f0952a54dcc5198b4",
+  "gguf_bytes": 986047904,
+  "chat_template_sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f"
+}

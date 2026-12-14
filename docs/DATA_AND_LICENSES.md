@@ -1,0 +1,13 @@
+# Data, model sources, and licensing
+
+| Material | Where to obtain or keep it | Publication status |
+| --- | --- | --- |
+| SAN-LAB course manual | Obtain `Manuel_Maintenance_SAN_Projet_Integrateur.pdf` from the course owner. Place it in `data/`. The expected revision is recorded by the digest in `data/evaluation_cases.json`. | No redistribution permission was established. The PDF, its extracted passages and images, and their indexes stay local. |
+| Dell visual guides used for testing | Download the guide from [Dell MD1420 support](https://www.dell.com/support/product-details/en-gb/product/storage-md1420/resources/manuals). For the second test device, see [Dell OptiPlex 7060 Micro support](https://www.dell.com/support/product-details/en-us/product/optiplex-7060-micro/resources/manuals). | The PDFs and their extracted images stay local. |
+| QLoRA experiment data | The training and validation material includes original fictional cases. The held-out set includes course material and Ceph adaptations. See [the corpus provenance](../fine_tuning/corpus/PROVENANCE.md). | The mixed JSONL splits, source passages, raw predictions, and filled review sheets stay local. Aggregate results are included. |
+| Ceph documentation | [Ceph Reef troubleshooting](https://docs.ceph.com/en/reef/rados/troubleshooting/troubleshooting-osd/) and [Ceph Reef administration](https://docs.ceph.com/en/reef/cephadm/troubleshooting/). | The [Ceph project](https://github.com/ceph/ceph/blob/main/README.md) identifies its documentation as CC BY-SA 3.0. Preserve attribution and share-alike terms when redistributing an adaptation. |
+| Text models and embeddings | [Qwen2.5-1.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct), [BAAI/bge-m3](https://huggingface.co/BAAI/bge-m3), [CLIP ViT-B/32](https://huggingface.co/sentence-transformers/clip-ViT-B-32), and [Qwen3-VL on Ollama](https://ollama.com/library/qwen3-vl). | Check each upstream release for its terms. Qwen2.5-1.5B-Instruct lists Apache-2.0 and BGE-M3 lists MIT. Weights, adapters, checkpoints, and GGUF binaries stay outside Git. |
+
+The repository includes project-authored code and aggregate results. Screenshots show the app and fictional demo data. The Uvicorn web app and Telegram reader load `.env` locally. Private account state, tickets, audit records, uploaded PDFs, and model caches are ignored.
+
+**Code license proposal.** MIT is a simple permissive option for original project code if all relevant rights holders agree. Wait for maintainer approval before adding a `LICENSE` file. Any selected code license must identify its scope and preserve the separate terms of third-party content. [MIT license summary](https://choosealicense.com/licenses/mit/)

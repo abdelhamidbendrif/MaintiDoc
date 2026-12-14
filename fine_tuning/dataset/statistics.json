@@ -1,0 +1,94 @@
+{
+  "seed": 42,
+  "examples": 240,
+  "unique_sources": 264,
+  "independent_human_reviewed": 0,
+  "automatically_validated": 240,
+  "splits": {
+    "train": {
+      "examples": 168,
+      "documents": [
+        "ASTER",
+        "BOREAL",
+        "CEDRE",
+        "DELTA",
+        "ESTUAIRE",
+        "FJORD",
+        "GRANIT"
+      ],
+      "language": {
+        "en": 84,
+        "fr": 84
+      },
+      "task": {
+        "alarm": 28,
+        "ambiguous": 28,
+        "misleading": 28,
+        "troubleshooting": 28,
+        "partial": 28,
+        "comparison": 28
+      },
+      "status": {
+        "answered": 84,
+        "insufficient_evidence": 56,
+        "partial": 28
+      },
+      "sha256": "260e927c75819103bcbf7623aee34d3ed1ac5e7b97b3532dfda88dcdef155509"
+    },
+    "validation": {
+      "examples": 36,
+      "documents": [
+        "HELICE",
+        "ISOBATH"
+      ],
+      "language": {
+        "fr": 18,
+        "en": 18
+      },
+      "task": {
+        "partial": 6,
+        "alarm": 6,
+        "ambiguous": 6,
+        "troubleshooting": 6,
+        "comparison": 6,
+        "misleading": 6
+      },
+      "status": {
+        "partial": 6,
+        "answered": 18,
+        "insufficient_evidence": 12
+      },
+      "sha256": "c2988601438f0067fed02a1f659bc7552b7423975447b47a04a028ecee8e1f01"
+    },
+    "test": {
+      "examples": 36,
+      "documents": [
+        "CEPH-REEF-ADM",
+        "CEPH-REEF-OSD",
+        "JASPE",
+        "SAN-MAN-001"
+      ],
+      "language": {
+        "en": 21,
+        "fr": 15
+      },
+      "task": {
+        "partial": 6,
+        "alarm": 3,
+        "ambiguous": 6,
+        "missing": 3,
+        "comparison": 6,
+        "technical": 3,
+        "misleading": 3,
+        "troubleshooting": 4,
+        "precaution": 2
+      },
+      "status": {
+        "partial": 6,
+        "answered": 18,
+        "insufficient_evidence": 12
+      },
+      "sha256": "60979bd66011f8c4389841bee37554f413486170997e03b2b39d5cac0beef169"
+    }
+  }
+}

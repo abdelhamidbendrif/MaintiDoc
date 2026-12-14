@@ -1,0 +1,7 @@
+FROM ./maintidoc-finetuned-Q4_K_M.gguf
+TEMPLATE """{{- range .Messages }}{{ printf "<|im_start|>%s\n%s<|im_end|>\n" .Role .Content }}{{- end }}{{ "<|im_start|>assistant\n" }}"""
+PARAMETER stop "<|im_end|>"
+PARAMETER stop "<|endoftext|>"
+PARAMETER temperature 0
+PARAMETER num_ctx 4096
+PARAMETER num_predict 384

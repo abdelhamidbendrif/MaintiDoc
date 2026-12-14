@@ -1,0 +1,174 @@
+{
+  "A": {
+    "all": {
+      "n": 36,
+      "json_valid": 0,
+      "schema_valid": 0,
+      "status_match": 0,
+      "citation_integrity": null,
+      "gold_source_coverage": null,
+      "appropriate_refusal": 0,
+      "false_refusal": null,
+      "ambiguity_abstention": null,
+      "unsupported_by_quote_rate": null,
+      "median_seconds": 12.283
+    },
+    "language": {
+      "en": {
+        "n": 21,
+        "json_valid": 0,
+        "schema_valid": 0,
+        "status_match": 0,
+        "citation_integrity": null,
+        "gold_source_coverage": null,
+        "appropriate_refusal": 0,
+        "false_refusal": null,
+        "ambiguity_abstention": null,
+        "unsupported_by_quote_rate": null,
+        "median_seconds": 12.121
+      },
+      "fr": {
+        "n": 15,
+        "json_valid": 0,
+        "schema_valid": 0,
+        "status_match": 0,
+        "citation_integrity": null,
+        "gold_source_coverage": null,
+        "appropriate_refusal": 0,
+        "false_refusal": null,
+        "ambiguity_abstention": null,
+        "unsupported_by_quote_rate": null,
+        "median_seconds": 13.973
+      }
+    }
+  },
+  "B": {
+    "all": {
+      "n": 36,
+      "json_valid": 0,
+      "schema_valid": 0,
+      "status_match": 0,
+      "citation_integrity": null,
+      "gold_source_coverage": 0.0,
+      "appropriate_refusal": 0,
+      "false_refusal": 0,
+      "ambiguity_abstention": 0,
+      "unsupported_by_quote_rate": null,
+      "median_seconds": 11.18
+    },
+    "language": {
+      "en": {
+        "n": 21,
+        "json_valid": 0,
+        "schema_valid": 0,
+        "status_match": 0,
+        "citation_integrity": null,
+        "gold_source_coverage": 0.0,
+        "appropriate_refusal": 0,
+        "false_refusal": 0,
+        "ambiguity_abstention": 0,
+        "unsupported_by_quote_rate": null,
+        "median_seconds": 10.882
+      },
+      "fr": {
+        "n": 15,
+        "json_valid": 0,
+        "schema_valid": 0,
+        "status_match": 0,
+        "citation_integrity": null,
+        "gold_source_coverage": 0.0,
+        "appropriate_refusal": 0,
+        "false_refusal": 0,
+        "ambiguity_abstention": 0,
+        "unsupported_by_quote_rate": null,
+        "median_seconds": 11.504
+      }
+    }
+  },
+  "C": {
+    "all": {
+      "n": 36,
+      "json_valid": 1,
+      "schema_valid": 0.9444,
+      "status_match": 0.6667,
+      "citation_integrity": 0,
+      "gold_source_coverage": null,
+      "appropriate_refusal": 0.6667,
+      "false_refusal": null,
+      "ambiguity_abstention": null,
+      "unsupported_by_quote_rate": 1.0,
+      "median_seconds": 2.037
+    },
+    "language": {
+      "en": {
+        "n": 21,
+        "json_valid": 1,
+        "schema_valid": 1,
+        "status_match": 0.8571,
+        "citation_integrity": 0,
+        "gold_source_coverage": null,
+        "appropriate_refusal": 0.8571,
+        "false_refusal": null,
+        "ambiguity_abstention": null,
+        "unsupported_by_quote_rate": 1.0,
+        "median_seconds": 2.022
+      },
+      "fr": {
+        "n": 15,
+        "json_valid": 1,
+        "schema_valid": 0.8667,
+        "status_match": 0.4,
+        "citation_integrity": 0,
+        "gold_source_coverage": null,
+        "appropriate_refusal": 0.4,
+        "false_refusal": null,
+        "ambiguity_abstention": null,
+        "unsupported_by_quote_rate": 1.0,
+        "median_seconds": 5.49
+      }
+    }
+  },
+  "D": {
+    "all": {
+      "n": 36,
+      "json_valid": 1,
+      "schema_valid": 1,
+      "status_match": 0.75,
+      "citation_integrity": 0.9333,
+      "gold_source_coverage": 0.8125,
+      "appropriate_refusal": 0.5,
+      "false_refusal": 0,
+      "ambiguity_abstention": 0.5,
+      "unsupported_by_quote_rate": 0.05714285714285714,
+      "median_seconds": 11.8
+    },
+    "language": {
+      "en": {
+        "n": 21,
+        "json_valid": 1,
+        "schema_valid": 1,
+        "status_match": 0.8095,
+        "citation_integrity": 0.9412,
+        "gold_source_coverage": 0.8929,
+        "appropriate_refusal": 0.5714,
+        "false_refusal": 0,
+        "ambiguity_abstention": 0.6667,
+        "unsupported_by_quote_rate": 0.05,
+        "median_seconds": 10.92
+      },
+      "fr": {
+        "n": 15,
+        "json_valid": 1,
+        "schema_valid": 1,
+        "status_match": 0.6667,
+        "citation_integrity": 0.9231,
+        "gold_source_coverage": 0.7,
+        "appropriate_refusal": 0.4,
+        "false_refusal": 0,
+        "ambiguity_abstention": 0.3333,
+        "unsupported_by_quote_rate": 0.06666666666666667,
+        "median_seconds": 12.674
+      }
+    }
+  }
+}

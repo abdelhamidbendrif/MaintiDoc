@@ -1,0 +1,73 @@
+{
+  "document_sha256": "caec09fa5cadf68924ac1c75194498aaa9329d8c5e5cf1071939b3b50002b3f9",
+  "cases": [
+    {
+      "id": "Q1",
+      "question": "Quels contrôleurs possède le SAN-LAB 2000 ?",
+      "expected_pages": [
+        2
+      ],
+      "expected_text_ids": [
+        "page_02_text",
+        "p02_table_01"
+      ],
+      "expected_figure_ids": [],
+      "expected_answer": "The system has two controllers, A and B."
+    },
+    {
+      "id": "Q2",
+      "question": "Que signifie le code AL-04 dans le simulateur ?",
+      "expected_pages": [
+        5
+      ],
+      "expected_text_ids": [
+        "page_05_text",
+        "p05_table_01"
+      ],
+      "expected_figure_ids": [],
+      "expected_answer": "AL-04 means low free capacity in the simulator."
+    },
+    {
+      "id": "Q3",
+      "question": "Which figure shows the two independent Fibre Channel paths?",
+      "expected_pages": [
+        3
+      ],
+      "expected_text_ids": [
+        "page_03_text"
+      ],
+      "expected_figure_ids": [
+        "FIG-02"
+      ],
+      "expected_answer": "FIG-02 on page 3 shows the two independent paths."
+    },
+    {
+      "id": "Q4",
+      "question": "Que signifie un voyant orange sur le SAN-LAB 2000 ?",
+      "expected_pages": [
+        5
+      ],
+      "expected_text_ids": [
+        "page_05_text",
+        "p05_table_01"
+      ],
+      "expected_figure_ids": [],
+      "expected_answer": "List AL-01, AL-02 and AL-04 as possible orange states. Ask which alarm code is displayed before selecting a cause."
+    },
+    {
+      "id": "Q5",
+      "question": "Which exact RAID level does the SAN-LAB 2000 use?",
+      "expected_pages": [
+        2,
+        4
+      ],
+      "expected_text_ids": [
+        "page_02_text",
+        "p02_table_01",
+        "page_04_text"
+      ],
+      "expected_figure_ids": [],
+      "expected_answer": "The manual does not specify an exact RAID level. State that the information is unavailable."
+    }
+  ]
+}

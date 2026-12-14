@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MaintiDoc SAN</title>
+  <link rel="icon" href="/assets/mark.svg">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script src="/assets/app.js" defer></script>
+</head>
+<body>
+  <main id="login-view">
+    <form id="login-form">
+      <strong class="brand"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5l9-3 9 3v14l-9 3-9-3z M3 5l9 3 9-3M12 8v14M7 10v5m10-5v5"/></svg>MaintiDoc</strong>
+      <h1>Ouvrir une session</h1>
+      <p class="muted">Assistant documentaire pour le manuel SAN et vos PDF</p>
+      <label>Identifiant<input name="username" autocomplete="username" required maxlength="32"></label>
+      <label>Mot de passe<input name="password" type="password" autocomplete="current-password" required maxlength="128"></label>
+      <label>Recherche<select name="mode" id="mode"><option value="live">Direct · questions libres et PDF</option><option value="replay">Démo · exemples enregistrés</option></select></label>
+      <button class="primary" type="submit">Se connecter</button>
+      <p id="login-error" role="alert" hidden></p>
+    </form>
+  </main>
+  <div id="workspace" hidden>
+    <button id="shade" aria-label="Fermer le menu" tabindex="-1"></button>
+    <aside id="sidebar">
+      <header><strong class="brand"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5l9-3 9 3v14l-9 3-9-3z M3 5l9 3 9-3M12 8v14M7 10v5m10-5v5"/></svg>MaintiDoc</strong><button id="collapse" aria-label="Fermer le menu"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v16H3zM9 4v16"/></svg></button></header>
+      <nav>
+        <button id="new"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg>Nouvelle discussion</button>
+        <button data-tab="manual"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Discussion</button>
+        <button data-tab="docs"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h5"/></svg>Documents</button>
+        <button data-tab="maintenance"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 6a5 5 0 0 0-6 6l-6 6 4 4 6-6a5 5 0 0 0 6-6l-4 3-3-3z"/></svg>Maintenance</button>
+      </nav>
+      <button id="settings"><span id="avatar"></span><span id="account"></span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h6m4 0h8M3 17h10m4 0h4M9 5h4v4H9zM13 15h4v4h-4z"/></svg></button>
+    </aside>
+    <main id="main">
+      <header id="bar">
+        <button id="expand" aria-label="Ouvrir le menu"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v16H3zM9 4v16"/></svg></button>
+        <span id="section-title">Discussion</span>
+        <span id="connection"></span>
+      </header>
+      <section id="manual-tab">
+        <div id="thread" role="log" aria-live="polite"></div>
+        <div id="compose-area">
+          <h1><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5l9-3 9 3v14l-9 3-9-3z M3 5l9 3 9-3M12 8v14M7 10v5m10-5v5"/></svg>Comment puis-je vous aider ?</h1>
+          <p id="status-text" role="status" hidden></p>
+          <div id="active-document" class="row" hidden>
+            <button id="open-document" type="button"></button>
+            <button id="remove-document" type="button" aria-label="Retirer le PDF actif">×</button>
+          </div>
+          <p id="document-warning" class="muted" hidden></p>
+          <form id="ask-form">
+            <input id="photo" type="file" accept="image/jpeg,image/png,image/webp,application/pdf,.pdf" hidden>
+            <div id="attachment" hidden>
+              <img id="preview" alt="Aperçu de la photo">
+              <button id="remove-photo" type="button" aria-label="Retirer l’image">×</button>
+            </div>
+            <textarea id="question" aria-label="Question sur le manuel" maxlength="2000" rows="1" placeholder="Posez une question sur le manuel…"></textarea>
+            <div class="row">
+              <div id="attach-wrap">
+                <button id="attach-photo" type="button" aria-controls="attach-menu" aria-expanded="false" aria-label="Joindre un PDF ou une image" title="Joindre un fichier"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+                <div id="attach-menu" hidden>
+                  <button type="button" data-file-type="image/jpeg,image/png,image/webp">Joindre une image</button>
+                  <button type="button" data-file-type="application/pdf,.pdf">Joindre un PDF</button>
+                </div>
+              </div>
+              <select id="provider-select" aria-label="Modèle"><option value="ollama">Ollama local</option><option value="groq">Groq API</option><option value="qlora">MaintiDoc QLoRA (expérimental)</option></select>
+              <button id="send-question" type="submit" aria-label="Envoyer"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></button>
+            </div>
+          </form>
+          <details id="upload-note" hidden>
+            <summary>ⓘ Traitement distant</summary>
+            <p>Selon la demande, la question, des échanges récents, des extraits et des images peuvent être envoyés à Groq. Choisissez Ollama pour traiter les données localement.</p>
+          </details>
+          <div id="examples">
+            <button><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg>Analyser une panne</button>
+            <button><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Consulter le manuel</button>
+            <button><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 2 7.5v10L12 23l10-5.5v-10zM2 7.5 12 13l10-5.5M12 13v10"/></svg>Identifier un composant</button>
+          </div>
+        </div>
+      </section>
+      <section id="docs-tab" hidden>
+        <section id="library" aria-labelledby="library-title">
+          <h1 id="library-title">Documents</h1>
+          <div id="library-documents"></div>
+          <div id="library-photos" hidden></div>
+        </section>
+        <div class="row"><h1 id="document-title">Manuel de maintenance SAN</h1><a id="pdf-link" target="_blank" rel="noopener">Ouvrir le PDF ↗</a></div>
+        <p id="version" class="muted"></p>
+        <div class="row" id="paging" hidden>
+          <button id="previous">← Précédente</button><span id="page-number"></span><button id="next">Suivante →</button>
+        </div>
+        <div id="paper"><img id="pdf" alt="Page du manuel" hidden></div>
+      </section>
+      <section id="maintenance-tab" hidden>
+        <h1>Maintenance</h1>
+        <div class="row"><label>Équipement<input id="equipment" maxlength="32"></label>
+        <button id="read-records">Historique et tickets</button></div>
+        <p id="maintenance-status" role="status"></p>
+        <div id="records"></div>
+        <form id="ticket-form">
+          <h2>Nouveau ticket</h2>
+          <label>Titre<input name="title" maxlength="120" required></label>
+          <label>Description<textarea name="description" maxlength="2000" required rows="3"></textarea></label>
+          <button class="primary">Préparer un brouillon</button>
+        </form>
+      </section>
+    </main>
+  </div>
+  <dialog id="figure-viewer" aria-labelledby="figure-title">
+    <button id="figure-close" aria-label="Fermer l’aperçu">×</button>
+    <h2 id="figure-title"></h2>
+    <div class="zoom-panel"><img id="figure-large" alt=""></div>
+    <button id="figure-zoom" type="button" aria-pressed="false">Agrandir</button>
+  </dialog>
+  <dialog id="review">
+    <h2>Créer ce ticket ?</h2><div id="draft"></div>
+    <button id="new-review">Nouvelle discussion</button>
+    <p id="review-status" role="status"></p>
+    <div class="row"><button id="reject" autofocus>Annuler</button><button id="approve" class="primary">Confirmer et créer</button></div>
+  </dialog>
+  <dialog id="preferences">
+    <button class="close" aria-label="Fermer">×</button>
+    <h2>Mon compte</h2><p id="identity"></p>
+    <details><summary>Diagnostic local</summary><p id="metrics"></p><pre id="diagnostic"></pre><button id="refresh-metrics">Actualiser</button></details>
+    <button id="logout">Se déconnecter</button>
+    <p role="alert" id="settings-error"></p>
+  </dialog>
+</body>
+</html>

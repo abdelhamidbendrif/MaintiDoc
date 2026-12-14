@@ -1,0 +1,45 @@
+name: maintidoc
+services:
+  app:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      MAINTIDOC_REPLAY_ONLY: "1"
+      MAINTIDOC_STATE_DIR: /state
+      MAINTIDOC_OLLAMA_HOST: http://host.docker.internal:11434
+    volumes:
+      - ./data:/app/data:ro
+      - ./.env:/app/.env:ro
+      - state:/state
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/healthz', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 4
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:v3.8.1
+    profiles: [tracking]
+    ports:
+      - "127.0.0.1:5000:5000"
+    volumes:
+      - experiments:/mlflow
+    command:
+      - mlflow
+      - server
+      - --host
+      - 0.0.0.0
+      - --port
+      - "5000"
+      - --workers
+      - "1"
+      - --backend-store-uri
+      - sqlite:////mlflow/tracking.sqlite3
+      - --no-serve-artifacts
+      - --default-artifact-root
+      - /mlflow/artifacts
+      - --allowed-hosts
+      - "localhost:*,127.0.0.1:*"
+volumes:
+  state:
+  experiments:
